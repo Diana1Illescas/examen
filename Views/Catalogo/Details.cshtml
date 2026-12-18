@@ -1,0 +1,16 @@
+﻿@model Content
+@{ ViewData["Title"] = Model.Title; }
+<h1>@Model.Title</h1>
+<dl>
+    <dt>Tipo</dt><dd>@Model.ContentType</dd>
+    <dt>Año de lanzamiento</dt><dd>@Model.ReleaseYear</dd>
+    <dt>Clasificacion</dt><dd>@Model.Rating</dd>
+    <dt>Duracion</dt><dd>@Model.DurationText</dd>
+    <dt>Descripcion</dt><dd>@Model.Description</dd>
+</dl>
+<form asp-controller="Favoritos" asp-action="Agregar" method="post" class="inline">
+    <input type="hidden" name="idContenido" value="@Model.Id" />
+    <button type="submit">Agregar a favoritos</button>
+</form>
+<a asp-action="Index">Volver</a>
+

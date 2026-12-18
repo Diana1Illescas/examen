@@ -1,0 +1,20 @@
+@model List<FilaReporte>
+@{ ViewData["Title"] = "Reportes"; }
+<h1>Reportes (solo Administrador)</h1>
+
+<h2>Reporte A. Distribucion del catalogo por tipo</h2>
+<table>
+    <thead><tr><th>Tipo de contenido</th><th>Cantidad</th></tr></thead>
+    <tbody>
+    @foreach (var f in Model) { <tr><td>@f.Etiqueta</td><td>@f.Cantidad</td></tr> }
+    </tbody>
+    <tfoot><tr><th>Total</th><th>@Model.Sum(f => f.Cantidad)</th></tr></tfoot>
+</table>
+
+<h2>Reporte B. Top 5 años con mayor cantidad de contenido</h2>
+<table>
+    <thead><tr><th>Año</th><th>Cantidad</th></tr></thead>
+    <tbody>
+    @foreach (var f in (List<FilaReporte>)ViewBag.TopAnios) { <tr><td>@f.Etiqueta</td><td>@f.Cantidad</td></tr> }
+    </tbody>
+</table>

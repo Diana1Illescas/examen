@@ -1,0 +1,26 @@
+@model List<(Microsoft.AspNetCore.Identity.IdentityUser Usuario, IList<string> Roles)>
+@{ ViewData["Title"] = "Usuarios y roles"; }
+<h1>Usuarios y roles</h1>
+@if (TempData["Mensaje"] != null) { <p class="aviso">@TempData["Mensaje"]</p> }
+<table>
+    <thead><tr><th>Correo</th><th>Rol actual</th><th>Asignar rol</th></tr></thead>
+    <tbody>
+    @foreach (var (u, roles) in Model)
+    {
+        <tr>
+            <td>@u.Email</td>
+            <td>@(roles.Any() ? string.Join(", ", roles) : "(sin rol)")</td>
+            <td>
+                <form asp-action="AsignarRol" method="post" class="inline">
+                    <input type="hidden" name="userId" value="@u.Id" />
+                    <select name="rol">
+                        @foreach (var r in (List<string>)ViewBag.RolesDisponibles)
+                        { <option value="@r" selected="@roles.Contains(r)">@r</option> }
+                    </select>
+                    <button type="submit">Guardar</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

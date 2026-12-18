@@ -1,0 +1,31 @@
+﻿@model List<Favorito>
+@{
+    ViewData["Title"] = "Mis favoritos";
+    var contenidos = (Dictionary<int, Content>)ViewBag.Contents;
+}
+<h1>Mis favoritos</h1>
+@if (!Model.Any()) { <p>Aun no tiene favoritos. Agregue desde el detalle de un contenido.</p> }
+else
+{
+<table>
+    <thead><tr><th>Titulo</th><th>Tipo</th><th>Fecha de registro</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var f in Model)
+    {
+        contenidos.TryGetValue(f.IdContenido, out var c);
+        <tr>
+            <td>@(c?.Title ?? "(no disponible)")</td>
+            <td>@c?.ContentType</td>
+            <td>@f.FechaRegistro.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+            <td>
+                <form asp-action="Quitar" method="post" class="inline">
+                    <input type="hidden" name="id" value="@f.IdFavorito" />
+                    <button type="submit">Quitar</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+}
+

@@ -1,0 +1,12 @@
+@{ ViewData["Title"] = "Inicio"; }
+<h1>Bienvenido a PrimeVideo</h1>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <p>Hola, <strong>@User.Identity.Name</strong>. Rol:
+       <strong>@(User.IsInRole("Administrador") ? "Administrador" : "Consulta")</strong>.</p>
+    <p><a class="btn" asp-controller="Catalogo" asp-action="Index">Ir al catalogo</a></p>
+}
+else
+{
+    <p>Inicie sesion o registrese para consultar el catalogo.</p>
+}

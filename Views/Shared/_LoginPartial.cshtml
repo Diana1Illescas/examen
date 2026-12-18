@@ -1,0 +1,19 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <a asp-area="Identity" asp-page="/Account/Manage/Index" title="Administrar cuenta">
+        @User.Identity?.Name
+        @(User.IsInRole("Administrador") ? "[Administrador]" : "[Consulta]")
+    </a>
+    <form class="inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+        <button type="submit">Cerrar sesion</button>
+    </form>
+}
+else
+{
+    <a asp-area="Identity" asp-page="/Account/Register">Registrarse</a>
+    <a asp-area="Identity" asp-page="/Account/Login">Iniciar sesion</a>
+}

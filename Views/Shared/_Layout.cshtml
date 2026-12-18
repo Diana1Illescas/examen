@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - PrimeVideo</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header>
+    <nav>
+        <a class="brand" asp-controller="Home" asp-action="Index">PrimeVideo</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Catalogo" asp-action="Index">Catalogo</a>
+            <a asp-controller="Favoritos" asp-action="Index">Mis favoritos</a>
+            @if (User.IsInRole("Administrador"))
+            {
+                <a asp-controller="Reportes" asp-action="Index">Reportes</a>
+                <a asp-controller="Usuarios" asp-action="Index">Usuarios y roles</a>
+            }
+        }
+        <span class="spacer"></span>
+        <partial name="_LoginPartial" />
+    </nav>
+</header>
+<main>@RenderBody()</main>
+<footer>PrimeVideo - Examen ESPE</footer>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

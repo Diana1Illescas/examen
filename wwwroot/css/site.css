@@ -1,0 +1,16 @@
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f5f7f9;color:#222}
+header nav{display:flex;gap:16px;align-items:center;background:#0f171e;padding:12px 24px}
+header nav a,header nav button{color:#fff;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+header nav a:hover,header nav button:hover{color:#00a8e1}
+.brand{font-weight:bold;font-size:20px;color:#00a8e1!important}
+.spacer{flex:1}
+main{max-width:1000px;margin:24px auto;padding:0 24px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid #ddd;padding:8px;text-align:left}
+th{background:#e8eef2}
+form.inline{display:inline}
+.filtro{margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.btn,button{background:#00a8e1;color:#fff;border:0;border-radius:4px;padding:6px 12px;cursor:pointer;text-decoration:none}
+.aviso{background:#e6f6e6;border:1px solid #9c9;padding:8px}
+footer{text-align:center;color:#777;padding:24px}
+input,select{padding:5px}
